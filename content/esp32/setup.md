@@ -51,7 +51,7 @@ On the **S3 boards** (the Waveshare S3 and the T-Display-S3), the installer asks
 1. To enter download mode, hold **BOOT**, press and release **RESET**, then release **BOOT**.
 2. After MicroPython is written, press **RESET**.
 
-When it's done, the board shows the Splunk logo, joins Wi-Fi and shows **AWAITING DATA** with its address, for example `192.168.1.50:20788`.
+When it's done, the board shows the Splunk logo, then **CONNECTING** while it joins Wi-Fi, then **NO DATA** with its address, for example `192.168.1.50:20788`.
 
 ## Connect it to a rig
 
@@ -73,8 +73,16 @@ Add `--scenario complete` to show a finished race.
 
 ## If it doesn't work {#troubleshooting}
 
-- **Stuck on AWAITING DATA:** check that the rig's **Dash screen** matches the board's address and port exactly, and that the game or a playback is running. The test lap shows whether the board itself works.
-- **WIFI FAILED:** check the network name, which is case-sensitive, and the password, then run the installer again. The S3 boards can't join 5 GHz-only networks.
+- **Stuck on NO DATA:** check that the rig's **Dash screen** matches the board's address and port exactly, and that the game or a playback is running. The test lap shows whether the board itself works.
+- **OFFLINE:** the board couldn't join Wi-Fi and keeps retrying without restarting. When Wi-Fi gives a reason, the card shows it:
+  - **CHECK PASSWORD / SIGNAL:** the password was rejected or the join timed out. Check the password and move the board closer to the access point.
+  - **NETWORK NOT FOUND:** no network with that name is in range, or it's 5 GHz-only and the board is an S3.
+  - **RETRYING CONNECTION...:** no reason was given. Check that the network is up.
+
+  The network name is case-sensitive. To change the name or password, run the installer again. The S3 boards can't join 5 GHz-only networks.
+
+  ![OFFLINE screen showing CHECK PASSWORD / SIGNAL and RETRYING](../images/offline.webp)
+- **Address changed after Wi-Fi dropped:** the board rejoins by itself, but it may get a new address. Update the rig's **Dash screen**, or give the board a DHCP reservation.
 - **Blank screen on a T-Display-S3:** run the installer again and choose **LilyGo T-Display-S3** as the board type.
 - **The installer can't read the chip:** put the board in download mode (hold BOOT, press RESET, release BOOT), close any other program using the port, and choose Retry.
 

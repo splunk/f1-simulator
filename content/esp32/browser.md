@@ -5,7 +5,7 @@ weight: 20
 type: "docs"
 ---
 
-The board also serves its dash as a web page, so a phone, tablet or laptop on the same network can show exactly what the board shows. Open `http://<board IP>/`, using the address from the AWAITING DATA screen without the port, for example `http://192.168.1.50/`.
+The board also serves its dash as a web page, so a phone, tablet or laptop on the same network can show exactly what the board shows. Open `http://<board IP>/`, using the address from the NO DATA screen without the port, for example `http://192.168.1.50/`.
 
 ![The dash in a browser, race dash in Sharp mode](../images/browser-hud-sharp.webp)
 
