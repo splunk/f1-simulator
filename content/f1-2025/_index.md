@@ -11,7 +11,7 @@ These guides cover the **v6 F1 2025 collector**. Connect up to four independent 
 
 ![The v6 operator screen](images/v6/collector.webp)
 
-The collector sends the attendee’s race data to your configured destinations. Select **Ready** before the starting lights, then leave the game running through the results screen until the collector saves the result. If a destination is unavailable, unsent data waits in a queue for delivery.
+The collector sends the attendee’s race data to your configured destinations. Select **Ready** before the starting lights, then leave the game running through the results screen until the collector saves the result. If Splunk is temporarily unavailable, held-up batches wait on disk until it comes back; Observability drops live batches during an outage and resumes automatically.
 
 ## Choose your setup
 
@@ -45,13 +45,13 @@ The collector starts its listeners automatically. Optional [recording and playba
 
 ## Test before guests arrive
 
-Run a full three-lap race on each rig, including the results screen, and verify each enabled destination’s dashboard. Check that its queue clears. See the [pre-event checklist](/f1-2025/monitoring/#pre-event-checklist).
+Run a full three-lap race on each rig, including the results screen, and verify each enabled destination’s dashboard. Check that the **Delivery** pill shows **Clear**. See the [pre-event checklist](/f1-2025/monitoring/#pre-event-checklist).
 
 ## Next steps
 
 {{< cards cols="2" >}}
 {{< card link="./configuration/" title="The Collector page" subtitle="Understand cards, pills and the top menu." >}}
-{{< card link="./controller-config/" title="Configure the collector" subtitle="Set the event, rigs, destinations and queue." >}}
+{{< card link="./controller-config/" title="Configure the collector" subtitle="Set the event, rigs, destinations and delivery." >}}
 {{< card link="./telemetry/" title="Connect F1 25" subtitle="Choose the right game address and UDP port." >}}
 {{< card link="./managing-collectors/" title="Run an event" subtitle="Manage drivers, record, import, export and replay." >}}
 {{< card link="./monitoring/" title="Monitor and troubleshoot" subtitle="Check health, logs and durable delivery." >}}

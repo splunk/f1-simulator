@@ -32,7 +32,9 @@ A **DNF** keeps the fastest known valid completed lap before retirement. With no
 
 ### If the result does not appear {#if-final-classification-never-arrives}
 
-Leave the game running through its results screen and check **Logs** for a problem. The collector will not automatically complete a race just because the game stopped sending data. If the race has been abandoned and the result will not arrive, select **Reset rig** on the rig card and confirm it in the dialog. This saves an incomplete outcome rather than a completed result.
+Leave the game running through its results screen and check **Logs** for a problem. After a race ends, the collector waits up to **120 seconds** for Final Classification. If Final Classification does not arrive within 120 seconds, a finished race or DNF saves the fastest valid lap recorded at race end; if the driver quit or restarted mid-race before finishing, no result is saved and the rig enters recovery so you can select **Reset rig**.
+
+If a race is abandoned before it ends, select **Reset rig** on the rig card and confirm it in the dialog. This saves an incomplete outcome rather than a completed result.
 
 If the card is saving a received final result, resolve the storage problem and let it finish; abort is blocked while completion is being saved. After a restart, follow the displayed recovery state rather than starting the same heat again blindly.
 
@@ -69,7 +71,7 @@ The driver name follows the [same rules as a live race](/f1-2025/configuration/#
 
 The rig’s status pill shows playback progress and elapsed/total time in minutes and seconds. **Stop playback** aborts an unfinished replay. If the result has already arrived, stopping preserves it while it saves.
 
-Playback can appear on dashboards and leaderboards. Use a test destination or [filter it out](/f1-2025/dashboards/#playback-data). There is no pause or seek. A loop also stops if the delivery queue cannot accept another race or all generated names have been used.
+Playback can appear on dashboards and leaderboards. Use a test destination or [filter it out](/f1-2025/dashboards/#playback-data). There is no pause or seek. A loop also stops if a race result cannot be written or all generated names have been used.
 
 ## Adding rigs
 

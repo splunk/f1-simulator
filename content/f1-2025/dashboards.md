@@ -47,7 +47,7 @@ Playback goes to the configured destinations and may appear in your dashboards. 
 
 1. Confirm the driver was Ready before the first starting light and the card collected the race.
 2. Check the relevant destination pill and health tab.
-3. Verify its queue drains and inspect Logs for errors.
+3. Verify **Delivery** clears and inspect Logs for errors.
 4. Check the dashboard's index, event, rig and time-range filters.
 5. Confirm the game reached its results screen and the collector saved the result.
 

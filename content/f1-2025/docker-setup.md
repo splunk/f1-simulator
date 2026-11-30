@@ -76,7 +76,7 @@ The container should become healthy. Healthz confirms the process responds, not 
 
 ## Configure the collector
 
-Open **Configuration**, set the event and rigs, enable HEC and/or Observability, then **Save configuration**. Save before using **Test saved connection**. Listeners start automatically. Driver assignment requires at least one configured, enabled destination.
+Open **Configuration**, set the event and rigs, enable HEC and/or Observability, then **Save configuration** (or **Save and test** on each destination tab). Listeners start automatically. Driver assignment requires at least one configured, enabled destination.
 
 ## Connect the racing rig
 
@@ -91,7 +91,7 @@ Mount **one writable `/data` volume per collector instance**. It holds:
 | `/data/config.json` | Saved configuration and destination secrets |
 | `/data/recordings` | Raw recordings, metadata and recording settings |
 | `/data/results` | Local race outcomes |
-| Other `/data` state | Durable destination queues, rig recovery/completion state and collector identity |
+| Other `/data` state | Splunk catch-up storage, rig recovery/completion state and collector identity |
 | `/opt/collector/telemetry_data` | Read-only bundled sample recordings in the image |
 
 No separate configuration bind mount is needed. Configure the collector through its UI or supported HEC update API. Keep the volume when replacing the container. Never run two collectors against the same data directory.

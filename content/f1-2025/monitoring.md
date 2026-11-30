@@ -15,7 +15,7 @@ Check game reception, race progress and destination delivery separately. An open
 - Run a complete three-lap race on every rig at normal speed, entering a driver and selecting Ready before the first light.
 - Leave the game running through the results screen. Check that the collector saves the correct fastest lap and opens the card for the next driver.
 - Verify the race data and driver/event filters in your dashboards.
-- Check that the enabled destinations’ queues clear and there are no storage errors.
+- Check that **Delivery** shows **Clear** and there are no storage errors.
 - If recording is needed, arm it, then download and test a completed file.
 
 ## Collector Health
@@ -29,10 +29,10 @@ Check game reception, race progress and destination delivery separately. An open
 | **Overview** | Process uptime, memory, CPU and runtime diagnostics. |
 | **Rigs** | Whether each listener is running and receiving data, plus race and error counts. |
 | **HEC** | Delivery attempts, failures, latency, last delivery and errors. |
-| **Observability** | Independent metric delivery status and errors. |
-| **Queue** | Data waiting for delivery, its age, available storage and health exports. |
+| **Observability** | Independent metric delivery status, dropped batches and errors. |
+| **Delivery** | Splunk catch-up storage, held batches, write diagnostics and health exports. |
 
-![Queue configuration](../images/v6/queue.webp)
+![Delivery & health configuration](../images/v6/queue.webp)
 
 **Filtered** counts data the collector deliberately ignores, such as data received before a driver is ready. It does not measure lost network data. **Health samples skipped** means optional health updates were skipped to preserve space for race data.
 
@@ -40,7 +40,7 @@ Health counters generally reset when the collector or a listener restarts.
 
 ### Health data in Splunk
 
-Health export is enabled by default. Configure it and its interval under **Configuration → Queue**. The local health view still works if export is disabled.
+Health export is enabled by default. Configure it and its interval under **Configuration → Delivery & health**. The local health view still works if export is disabled.
 
 ## Logs
 
@@ -54,13 +54,13 @@ The latest **1,000 entries** are held in memory for the current run; they reset 
 
 | Symptom | Action |
 | --- | --- |
-| **Driver required** | The race started before a driver was ready. Enter the name, select **Ready** and restart the race. |
-| **Start missed** | The driver was made ready after the first light. Use **Reset rig**, assign the driver again and restart the race. |
+| **Driver required** or first light missed | Enter the name and select **Ready** before starting. If the lights have passed, use **Abort / reset**, assign the driver and restart the race. |
 | **Awaiting result** | Leave the game running through the results screen and wait for the collector to save the result. |
-| **Saving result** / storage error | Check free space, volume writability and Queue health. Let local saving recover; do not force a duplicate heat. |
+| **Saving result** / storage error | Check free space, volume writability and Delivery health. Let local saving recover; do not force a duplicate heat. |
 | Listener failed | Check for another process using the UDP port, correct Configuration → Rigs and save to retry. |
-| Delivery retrying | Check destination health and logs, URL scheme/port, token, realm and network reachability. |
-| Queue delayed | Restore delivery and watch each destination drain. Raising the warning threshold does not fix the outage. |
+| Delivery retrying | Connection or timeout failure. Check network reachability, URL scheme/port, and destination health/logs. |
+| Destination error | Destination rejected the batch (such as an invalid token) or TLS certificate verification failed. Check **Logs** and **Configuration**, or set `SSL_CERT_FILE` for a custom CA bundle. |
+| **Delivery · Dropping** | Observability is dropping live metrics during an outage, or Splunk catch-up storage is full (race results are still kept). Restore the destination and watch Splunk catch up. |
 | Status unavailable | Browser cannot confirm the collector's current state. Check the container/network; do not rely on stale card values. |
 
 ### Configuration missing after an update
@@ -73,16 +73,16 @@ Confirm F1 25 UDP Telemetry On, Broadcast Off, format 2025, correct collector ad
 
 ### The game is connected but dashboards are empty {#packets-arrive-but-no-events-are-delivered}
 
-First distinguish reception from capture: select **Ready** before the first starting light. Then check the destination is enabled, its saved connection test succeeds and its queue is progressing. The HEC token selects the index. Check event-name and time-range filters in dashboards.
+First distinguish reception from capture: select **Ready** before the first starting light. Then check the destination is enabled, **Save and test** succeeds and **Delivery** is clear or catching up. The HEC token selects the index. Check event-name and time-range filters in dashboards.
 
 ### Delivery errors while no one is racing
 
-Health updates are sent between races, so delivery errors can appear even when no one is racing. Check the destination settings and network connection; the collector retries queued data.
+Health updates are sent between races, so delivery errors can appear even when no one is racing. Check the destination settings and network connection; the collector retries Splunk batches and resumes Observability automatically when it recovers.
 
-## Queue retention and shutdown
+## Delivery retention and shutdown {#queue-retention-and-shutdown}
 
-Unsent batches are stored independently per destination on `/data`. They survive container restarts with the volume preserved and do not expire after 30 seconds. Occasionally a retry can result in duplicate data in Splunk.
+Held-up Splunk batches and race results are stored on `/data` and survive container restarts with the volume preserved. New Splunk data is sent first when Splunk returns, followed by held-up batches. Occasionally a retry can result in duplicate data in Splunk. Observability sends live batches from memory and drops them during an outage rather than spooling to disk.
 
 Stop the collector gracefully so it can finish saving data. If storage is unavailable, resolve the problem before forcing it to stop; a forced stop or power loss can lose data that has not yet been saved.
 
-Before terminating a disposable EC2 instance, check **all enabled destination queues are empty** and export any wanted recordings/logs. A locally saved result or a healthy container is not proof that every queued batch is already in Splunk.
+Before terminating a disposable EC2 instance, check that **Delivery** shows **Clear** and export any wanted recordings/logs. A locally saved result or a healthy container is not proof that every held Splunk batch is already in Splunk.

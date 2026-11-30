@@ -18,9 +18,9 @@ The dashboard has two views of the race, and a few screens for before and after 
 
 ## Lap timing {#lap-timing}
 
-![Lap timing view with the current lap, last and best laps, and three sector times, with the current sector outlined](../images/timing.webp)
+![Lap timing view with the current lap, last and best laps, and three sector times](../images/timing.webp)
 
-The lap timing view shows the current lap time, the last and best laps, and each completed sector. The sector being driven has a thin white outline, which disappears when the race ends.
+The lap timing view shows the current lap time, the last and best laps, and each completed sector.
 
 | Colour | Meaning |
 | --- | --- |
@@ -32,13 +32,11 @@ Sector bests are this driver's own: the collector doesn't send other drivers' se
 
 ## Before and after the race {#race-states}
 
-When no data arrives for two seconds, the dash shows **NO DATA**. The card shows the **IP ADDRESS:UDP PORT** to enter in the collector, and the Wi-Fi network is below it with a green icon. The heading also shows the dashboard's software version.
+When no data arrives for two seconds, the dash shows **AWAITING DATA** with its Wi-Fi network and the address to enter in the collector.
 
-![NO DATA screen with the board's address, its Wi-Fi network and the dashboard version](../images/waiting.webp)
+![Awaiting data screen with the network name and the board's address](../images/waiting.webp)
 
-While the board joins Wi-Fi, it shows **CONNECTING** with an orange icon. If joining fails, it shows **OFFLINE** with a red icon and keeps retrying; see [troubleshooting](/esp32/setup/#troubleshooting). If Wi-Fi drops for more than about three seconds, the board rejoins by itself and then puts back what it was showing.
-
-When the driver crosses the line, the top row shows **AWAITING RESULT** until the game classifies the race. It then shows **RACE COMPLETE**, or **DNF – RACE ENDED** if the driver didn't finish. The result stays on screen until the operator selects **Ready** for the next driver. Both views then clear, and the dash shows NO DATA until the next race sends data.
+When the driver crosses the line, the top row shows **AWAITING RESULT** until the game classifies the race. It then shows **RACE COMPLETE**, or **DNF – RACE ENDED** if the driver didn't finish. The result stays on screen until the operator selects **Ready** for the next driver. Both views then clear, and the dash shows AWAITING DATA until the next race sends data.
 
 {{< tabs >}}
 {{< tab name="Awaiting result" >}}
@@ -62,7 +60,7 @@ The Waveshare boards' LED shows:
 
 | When | LED |
 | --- | --- |
-| Waiting for data, connecting or offline | White |
+| Waiting for data | White |
 | Race dash | The colour of the rightmost lit rev light |
 | Lap timing | The colour of the latest completed sector |
 | Awaiting result | Orange. The final sector's colour shows first for three seconds |

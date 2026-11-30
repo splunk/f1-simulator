@@ -102,4 +102,4 @@ search data. The small icon helper uses Hugo's current `hugo.Data` API.
 
 ## v6 documentation screenshots
 
-Current collector instructions target v6.0.9. Screenshots are in `content/f1-2025/images/v6/`; see its `README.md` for provenance. Hugo ignores that note so it is not published as a page. Use an isolated collector with demonstration data and disabled or mock destinations when refreshing images. Never capture saved credentials or send documentation replays into a conference leaderboard. Preserve existing page URLs and update instructions against the running version, especially capture boundaries, retention and playback behaviour.
+Current collector instructions target v6.1.0. Screenshots are in `content/f1-2025/images/v6/`. Use an isolated collector with demonstration data and disabled or mock destinations when refreshing images. Never capture saved credentials or send documentation replays into a conference leaderboard. Preserve existing page URLs and update instructions against the running version, especially capture boundaries, retention and playback behaviour.

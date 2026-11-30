@@ -5,7 +5,7 @@ weight: 30
 type: "docs"
 ---
 
-The collector page is the operator screen for up to four independent rigs. The footer identifies the installed version. These instructions describe **v6.0.9**. The screenshots show a demonstration setup with destinations disabled.
+The collector page is the operator screen for up to four independent rigs. The footer identifies the installed version. These instructions describe **v6.1.0**. The screenshots show a demonstration setup with a mock HEC destination.
 
 ![v6 collector with four independent rig cards](../images/v6/collector.webp)
 
@@ -18,11 +18,11 @@ The collector page is the operator screen for up to four independent rigs. The f
 | **IP** | Public internet address. It reads Unavailable when that address cannot be determined. Use the host's LAN address for local rigs. |
 | **Memory** | Collector-process memory, not the entire host or Docker VM. |
 | **HEC / Observability** | Destination delivery status. Click to open that destination's health tab. |
-| **Queue** | Outgoing batches waiting on disk. Click for queue health. |
+| **Delivery** | Overall delivery state and Splunk catch-up storage. Click for delivery health. |
 
-**Connected** means delivery has succeeded and there is no current delivery problem; it does not verify dashboard results. **Waiting** means no successful delivery since startup. **Retrying** means a failed delivery is being retried. **Off** means disabled. A disabled destination with retained data is paused.
+**Connected** means delivery has succeeded and there is no current delivery problem; it does not verify dashboard results. **Waiting** means no successful delivery since startup. **Retrying** means a failed delivery is being retried. **Error** means the destination refused the batch or failed certificate verification. **Off** means disabled. A disabled HEC destination with retained catch-up data is paused.
 
-**Queue · Delayed** means data has waited longer than the configured warning threshold, normally 30 seconds. The threshold does not delete data.
+**Delivery** shows **Clear** when enabled destinations are accepting and Splunk catch-up storage is empty, **Catching up** while held Splunk batches drain, **Paused** when HEC is disabled with held batches, **Delayed** after a failed send, **Dropping** while Observability is dropping live data or Splunk catch-up storage is full, and **Error** if a race result cannot be written.
 
 ## Rig cards
 
@@ -59,7 +59,7 @@ See [Running an Event](/f1-2025/managing-collectors/) for the full race workflow
 | Button | Use |
 | --- | --- |
 | **Recordings** | Arm recording globally, upload/download files and play a race on an idle rig. |
-| **Collector health** | Inspect Overview, Rigs, HEC, Observability and Queue. |
+| **Collector health** | Inspect Overview, Rigs, HEC, Observability and Delivery. |
 | **Logs** | Search and download the current run's activity history. The red badge counts unread warnings/errors. |
 | **Configuration** | Set the event, rigs and destinations. |
 | **?** | Tabbed help for race operation and each menu feature. |
