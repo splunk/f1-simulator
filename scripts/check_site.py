@@ -43,7 +43,7 @@ def check(directory):
 
     expected = {"index.html", "404.html", "f1-2025/index.html", "event_guide/index.html", "esp32/index.html"}
     for section, slugs in {
-        "f1-2025": "docker-setup configuration controller-config managing-collectors monitoring pit-wall telemetry dashboards",
+        "f1-2025": "docker-setup configuration controller-config managing-collectors monitoring control-plane pit-wall telemetry dashboards",
         "event_guide": "grand-prix assists rules structure simulation-settings weather go-racing",
         "esp32": "setup screens browser",
     }.items():
