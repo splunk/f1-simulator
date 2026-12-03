@@ -11,9 +11,9 @@ Open **Configuration**. The **Event**, **Rigs**, **HEC**, **Observability** and 
 
 ## General
 
-Under **Event**, set **Event Name** (shown in the collector and Splunk) and **Event ID** (a stable identifier for the event). Keep the ID fixed throughout the event; use a new ID for a new event. **Game** shows **F1 2025**. Leave it on that setting, and set the same UDP format in the game.
+Under **Event**, set **Event Name** (shown in the collector and Splunk) and **Event ID** (a stable identifier for the event). Keep the ID fixed throughout the event; use a new ID for a new event. **Game** selects the UDP format every rig accepts (**F1 2025** or **F1 2026**). Change it only while every rig is idle and playback is stopped, and set the same UDP format in the game.
 
-Under **Rigs**, add one to four rigs. Give each rig a name and a unique UDP port matching its game settings. Optionally, enter the game machine’s IP address to accept data only from that machine. Standard ports are:
+Under **Rigs**, add one to four rigs. Give each rig a name and a unique UDP port matching its game settings. Optionally set **Expected source IP (optional)** to accept packets only from that rig's game PC. Standard ports are:
 
 | Rig | UDP port |
 | --- | ---: |

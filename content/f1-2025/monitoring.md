@@ -27,10 +27,10 @@ Check game reception, race progress and destination delivery separately. An open
 | Tab | What to inspect |
 | --- | --- |
 | **Overview** | Process uptime, memory, CPU and runtime diagnostics. |
-| **Rigs** | Whether each listener is running and receiving data, plus race and error counts. |
+| **Rigs** | Listener state, incoming packet rates, race/filter counters, and recording storage metrics. |
 | **HEC** | Delivery attempts, failures, latency, last delivery and errors. |
 | **Observability** | Independent metric delivery status, dropped batches and errors. |
-| **Delivery** | Splunk catch-up storage, held batches, write diagnostics and health exports. |
+| **Delivery** | Splunk's folder and **Advanced diagnostics** (**Catch-up storage**, writer buffer, folder writes, write failures, last write, batches discarded, telemetry dropped at storage limit, and health export status). |
 
 ![Delivery & health configuration](../images/v6/queue.webp)
 
@@ -59,8 +59,8 @@ The latest **1,000 entries** are held in memory for the current run; they reset 
 | **Saving result** / storage error | Check free space, volume writability and Delivery health. Let local saving recover; do not force a duplicate heat. |
 | Listener failed | Check for another process using the UDP port, correct Configuration → Rigs and save to retry. |
 | Delivery retrying | Connection or timeout failure. Check network reachability, URL scheme/port, and destination health/logs. |
-| Destination error | Destination rejected the batch (such as an invalid token) or TLS certificate verification failed. Check **Logs** and **Configuration**, or set `SSL_CERT_FILE` for a custom CA bundle. |
-| **Delivery · Dropping** | Observability is dropping live metrics during an outage, or Splunk catch-up storage is full (race results are still kept). Restore the destination and watch Splunk catch up. |
+| Destination error | Destination rejected the batch (such as an invalid token, 3xx redirect, or HTTP/HTTPS scheme mismatch) or TLS certificate verification failed. Check **Logs** and **Configuration**, or set `SSL_CERT_FILE` for a custom CA bundle. |
+| **Delivery · Dropping** | Observability is dropping live metrics during an outage, or Splunk catch-up storage is full (race results are still kept). Restore the destination and wait for catch-up storage to drain below 90%. |
 | Status unavailable | Browser cannot confirm the collector's current state. Check the container/network; do not rely on stale card values. |
 
 ### Configuration missing after an update

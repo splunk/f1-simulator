@@ -55,6 +55,7 @@ Run a full three-lap race on each rig, including the results screen, and verify 
 {{< card link="./telemetry/" title="Connect F1 25" subtitle="Choose the right game address and UDP port." >}}
 {{< card link="./managing-collectors/" title="Run an event" subtitle="Manage drivers, record, import, export and replay." >}}
 {{< card link="./monitoring/" title="Monitor and troubleshoot" subtitle="Check health, logs and durable delivery." >}}
+{{< card link="./control-plane/" title="Control Plane" subtitle="Operate multiple v6 collectors from one screen." >}}
 {{< card link="./dashboards/" title="Explore your dashboards" subtitle="View race data in Splunk and Observability Cloud." >}}
 {{< /cards >}}
 

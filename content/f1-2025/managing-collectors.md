@@ -32,7 +32,7 @@ A **DNF** keeps the fastest known valid completed lap before retirement. With no
 
 ### If the result does not appear {#if-final-classification-never-arrives}
 
-Leave the game running through its results screen and check **Logs** for a problem. After a race ends, the collector waits up to **120 seconds** for Final Classification. If Final Classification does not arrive within 120 seconds, a finished race or DNF saves the fastest valid lap recorded at race end; if the driver quit or restarted mid-race before finishing, no result is saved and the rig enters recovery so you can select **Reset rig**.
+Leave the game running through its results screen and check **Logs** for a problem. After a race ends, the collector waits up to **120 seconds** for Final Classification. If Final Classification does not arrive within 120 seconds, a finished race or DNF saves the fastest valid lap recorded at race end and marks the recording incomplete; if the driver quit or restarted mid-race before finishing, the rig moves to **Stopped** after a few seconds with no result saved so you can select **Reset rig**.
 
 If a race is abandoned before it ends, select **Reset rig** on the rig card and confirm it in the dialog. This saves an incomplete outcome rather than a completed result.
 
@@ -53,7 +53,7 @@ Abort, shutdown or a recording failure can leave an incomplete diagnostic file. 
 
 ![Saved recordings with download and delete icons](../images/v6/saved-files.webp)
 
-In **Recordings → Saved files**, use the **download icon** to export a `.tlm`, or choose a file and select **Upload recording** to import recordings. Only complete races, from the starting lights through the result, are playable. Incomplete files remain downloadable for investigation. The trash icon deletes a finished file after confirmation; active files are protected.
+In **Recordings → Saved files**, use the **download icon** to export a `.tlm`, or choose a file and select **Upload recording** to import recordings. Only complete races, from the starting lights through the result, are playable. Incomplete (**Partial**) files remain downloadable for investigation. The trash icon deletes a finished file after confirmation; active files are protected.
 
 New race recordings include the assigned driver in their download filename, for example `20261006_170000_f1-2025_Rig_1_Alex_Taylor.tlm`. Spaces become underscores in the filename only; the displayed/Splunk name remains `Alex Taylor`. Existing recordings and imported filenames are unchanged.
 
@@ -69,7 +69,7 @@ Files remain under `/data/recordings` until deleted. Storage settings default to
 
 The driver name follows the [same rules as a live race](/f1-2025/configuration/#entering-a-driver-name). Playback does not create a new recording or resume after a restart.
 
-The rig’s status pill shows playback progress and elapsed/total time in minutes and seconds. **Stop playback** aborts an unfinished replay. If the result has already arrived, stopping preserves it while it saves.
+The rig’s status pill shows playback progress and elapsed/total time in minutes and seconds. **Stop playback** (in **Recordings → Playback**) or **Reset rig** (on the cyan rig card) aborts an unfinished replay. If the result has already arrived, stopping preserves it while it saves.
 
 Playback can appear on dashboards and leaderboards. Use a test destination or [filter it out](/f1-2025/dashboards/#playback-data). There is no pause or seek. A loop also stops if a race result cannot be written or all generated names have been used.
 

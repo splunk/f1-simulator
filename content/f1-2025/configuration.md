@@ -5,7 +5,7 @@ weight: 30
 type: "docs"
 ---
 
-The collector page is the operator screen for up to four independent rigs. The footer identifies the installed version. These instructions describe **v6.1.0**. The screenshots show a demonstration setup with a mock HEC destination.
+The collector page is the operator screen for up to four independent rigs. The footer identifies the installed version. These instructions describe **v6.1.3**. The screenshots show a demonstration setup with a mock HEC destination.
 
 ![v6 collector with four independent rig cards](../images/v6/collector.webp)
 
@@ -32,13 +32,14 @@ The collector page is the operator screen for up to four independent rigs. The f
 | **Driver required** | A race started with no driver ready, so it isn't being saved. Enter a name, select Ready, then restart the race. |
 | **Ready** (papaya) | Driver assigned; waiting for the first starting light. |
 | **Collecting** (green) | Race telemetry is being accepted. |
-| **Awaiting result** (cyan) | The race has ended. Leave the game running through the results screen while the collector waits for the result. |
+| **Awaiting result** (cyan) | The race has ended. Leave the game running through the results screen while the collector waits for the result. Live driving metrics clear to `—` while **Fastest lap** stays visible until the result is saved. |
 | **Saving result** | The collector is saving the result. Wait until the card is ready for the next driver. |
-| Warning / error | Select the pill to open the relevant activity log. |
+| **Stopped** (red) | The race ended without completing (for example an unfinished quit or restart). Select **Reset rig** before the next driver. |
+| Warning / error | Select the status, listener, or UDP port pill to open the rig's activity log. |
 
 **Listener · On** means the collector is ready to receive game data on that port. The **UDP** pill shows the rig’s configured port; use **Collector health → Rigs** to inspect incoming packet counts. An open listener alone does not mean a race is being captured.
 
-Each card shows Rig, Fastest Lap (purple), Lap, Lap Time, Speed and Gear. After assignment, the driver’s name replaces the entry field. The bottom row retains the last result. **Saved locally** confirms the result was saved on the collector; check the delivery status to confirm it reached Splunk.
+Each card shows Rig, Fastest Lap (purple), Lap, Lap Time, Speed and Gear. After assignment, the driver’s name replaces the entry field. When a race completes and the card returns to **Awaiting driver**, all five telemetry cells clear to `—` while the bottom row retains the last result. **Saved locally** confirms the result was saved on the collector; check the delivery status to confirm it reached Splunk.
 
 ## Entering a driver name
 
