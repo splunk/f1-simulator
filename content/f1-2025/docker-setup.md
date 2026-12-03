@@ -9,7 +9,7 @@ These instructions run **v6** on Docker Desktop or Docker Engine. Splunk Show us
 
 ## Prerequisites
 
-- Docker and a release image built for the host architecture (ARM64 or AMD64).
+- Docker Engine or Docker Desktop and a release image built for the host architecture (ARM64 or AMD64).
 - HEC URL/token and/or an Observability realm/token.
 - A reachable collector IP address and the required TCP/UDP firewall rules.
 
@@ -32,7 +32,7 @@ docker volume create "$DATA_VOLUME" >/dev/null
 docker pull "$IMAGE"
 
 if docker container inspect f1-2025 >/dev/null 2>&1; then
-    docker stop --timeout 120 f1-2025
+    docker stop -t 120 f1-2025
     docker rm f1-2025
 fi
 
@@ -128,7 +128,7 @@ A named volume survives container replacement on the same host. It does not by i
 docker logs -f f1-2025
 
 # Graceful stop (allow accepted data to flush)
-docker stop --timeout 120 f1-2025
+docker stop -t 120 f1-2025
 
 # Start the same container again
 docker start f1-2025
