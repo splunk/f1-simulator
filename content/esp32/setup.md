@@ -13,9 +13,9 @@ The dashboard code is in the [datadrivers-f1-collector](https://github.com/splun
 
 ## What you need {#requirements}
 
-- A **Waveshare ESP32-S3-LCD-1.47B**, **Waveshare ESP32-C5-LCD-1.47** or **LilyGo T-Display-S3** board and a USB-C data cable.
+- A **Waveshare ESP32-S3-LCD-1.47B**, **Waveshare ESP32-C5-LCD-1.47**, **Waveshare ESP32-C6-Touch-LCD-1.47** or **LilyGo T-Display-S3** board and a USB-C data cable.
 - A Mac with [Homebrew](https://brew.sh) and Git.
-- A Wi-Fi network that the collector can reach. The S3 boards need 2.4 GHz; the C5 also supports 5 GHz.
+- A Wi-Fi network that the collector can reach. The S3 and C6 boards need 2.4 GHz; the C5 also supports 5 GHz.
 
 {{% steps %}}
 
@@ -74,7 +74,7 @@ Add `--scenario complete` to show a finished race.
 ## If it doesn't work {#troubleshooting}
 
 - **Stuck on AWAITING DATA:** check that the rig's **Dash screen** matches the board's address and port exactly, and that the game or a playback is running. The test lap shows whether the board itself works.
-- **WIFI FAILED:** check the network name, which is case-sensitive, and the password, then run the installer again. The S3 boards can't join 5 GHz-only networks.
+- **WIFI FAILED:** check the network name, which is case-sensitive, and the password, then run the installer again. The S3 and C6 boards can't join 5 GHz-only networks.
 - **Blank screen on a T-Display-S3:** run the installer again and choose **LilyGo T-Display-S3** as the board type.
 - **The installer can't read the chip:** put the board in download mode (hold BOOT, press RESET, release BOOT), close any other program using the port, and choose Retry.
 

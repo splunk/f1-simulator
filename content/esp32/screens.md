@@ -5,7 +5,7 @@ weight: 10
 type: "docs"
 ---
 
-The dashboard has two views of the race, and a few screens for before and after it. Press **BOOT** on the board to switch views; on the T-Display-S3 the other button works too.
+The dashboard has two views of the race, and a few screens for before and after it. Press **BOOT** on the board to switch views; on the Waveshare C6-Touch tapping the screen works too, and on the T-Display-S3 the other button works too.
 
 ## Race dash {#race-dash}
 
@@ -56,7 +56,7 @@ The board stays on the view the driver chose. In the lap timing view, the result
 
 ## LED colours {#led}
 
-The Waveshare boards' LED shows:
+The Waveshare S3 and C5 boards' LED shows:
 
 | When | LED |
 | --- | --- |

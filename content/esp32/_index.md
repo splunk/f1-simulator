@@ -15,13 +15,14 @@ To install it on a board, see [Set Up a Board](/esp32/setup/).
 
 ## Supported boards
 
-The dashboard runs MicroPython on three small colour-screen boards:
+The dashboard runs MicroPython on four small colour-screen boards:
 
 - **Waveshare ESP32-S3-LCD-1.47B**, which also turns the picture the right way up when the board is turned over.
 - **Waveshare ESP32-C5-LCD-1.47**
+- **Waveshare ESP32-C6-Touch-LCD-1.47**, which also turns the picture the right way up when the board is turned over and lets you tap the screen to switch views.
 - **LilyGo T-Display-S3**, the 1.9-inch version without touch.
 
-Each board's **BOOT** button switches between the race dash and the lap timing view; on the T-Display-S3 its other button does the same. The Waveshare boards also have an RGB LED that repeats the most important colour on the screen. The T-Display-S3 has no LED.
+Each board's **BOOT** button switches between the race dash and the lap timing view; on the C6-Touch tapping the screen does the same, and on the T-Display-S3 its other button does the same. The Waveshare S3 and C5 boards also have an RGB LED that repeats the most important colour on the screen. The Waveshare C6-Touch and T-Display-S3 have no LED.
 
 ## How the collector sends to it
 
